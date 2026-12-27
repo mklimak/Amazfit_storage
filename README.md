@@ -24,3 +24,7 @@ With [Zeus CLI](https://docs.zepp.com/docs/guides/tools/cli/) and Developer Mode
 ## Tests
 
     node --test test/disk.test.mjs test/i18n.test.mjs
+
+## License
+
+[MIT](LICENSE)
