@@ -15,6 +15,7 @@ export const TEXTS = {
     other: 'Other',
     free: 'Free',
     switchTo: 'Slovenčina',
+    details: 'Details',
   },
   sk: {
     title: 'Úložisko',
@@ -29,6 +30,7 @@ export const TEXTS = {
     other: 'Ostatné',
     free: 'Voľné',
     switchTo: 'English',
+    details: 'Detail',
   },
 }
 

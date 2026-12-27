@@ -4,7 +4,7 @@
     "appId": 1058321,
     "appName": "MK Amazfit storage 1",
     "appType": "app",
-    "version": { "code": 2, "name": "1.1.0" },
+    "version": { "code": 3, "name": "1.2.0" },
     "icon": "icon.png",
     "vender": "ja",
     "description": "Free space and storage usage of the watch"
@@ -16,7 +16,18 @@
   "targets": {
     "390x450-active2": {
       "module": {
-        "page": { "pages": ["page/index"] }
+        "page": { "pages": ["page/index"] },
+        "secondary-widget": {
+          "widgets": [
+            {
+              "path": "secondary-widget/index",
+              "icon": "icon.png",
+              "preview": "preview.png",
+              "name": "Storage",
+              "runtime": { "type": "js" }
+            }
+          ]
+        }
       },
       "platforms": [
         { "name": "active2-square", "deviceSource": 10223872 },

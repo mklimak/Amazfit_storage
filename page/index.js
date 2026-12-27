@@ -1,42 +1,12 @@
 import { createWidget, widget, prop, align, setStatusBarVisible } from '@zos/ui'
 import { getDiskInfo } from '@zos/device'
-import { LocalStorage } from '@zos/storage'
 import { segments, widths, formatBytes } from '../utils/disk'
-import { TEXTS, DEFAULT_LANG, normalizeLang, nextLang } from '../utils/i18n'
+import { TEXTS, nextLang } from '../utils/i18n'
+import { COLORS, loadLang, saveLang } from '../utils/settings'
 
 const BAR = { x: 27, y: 154, w: 336, h: 30 }
 const ROW = { y: 192, h: 33 }
 const BUTTON = { x: 95, y: 394, w: 200, h: 46 }
-const COLORS = {
-  system: 0x8e8e93,
-  app: 0x0a84ff,
-  watchface: 0xbf5af2,
-  music: 0xff9f0a,
-  other: 0x636366,
-  free: 0x30d158,
-}
-
-let store
-
-// Storage must never take the page down: without it the app stays in English.
-function loadLang() {
-  try {
-    if (!store) store = new LocalStorage()
-    return normalizeLang(store.getItem('lang', DEFAULT_LANG))
-  } catch (e) {
-    console.log('lang', e)
-    return DEFAULT_LANG
-  }
-}
-
-function saveLang(lang) {
-  try {
-    store.setItem('lang', lang)
-  } catch (e) {
-    console.log('lang', e)
-  }
-}
-
 // Creates a text widget and returns a function that replaces its text.
 function text(x, y, w, h, size, color, value, alignH = align.CENTER_H) {
   const item = createWidget(widget.TEXT, {
